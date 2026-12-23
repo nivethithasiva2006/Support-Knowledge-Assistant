@@ -1,0 +1,11 @@
+﻿intent_id,intent_name,description
+INT01,Login,Customer cannot access their account
+INT02,Password Reset,Customer wants to reset a forgotten password
+INT03,Registration,Customer wants to create a new account
+INT04,Billing,Customer has a question about payments or invoices
+INT05,Refund,Customer wants to request a refund
+INT06,Subscription Upgrade,Customer wants to change to a higher subscription plan
+INT07,Cancellation,Customer wants to cancel their subscription
+INT08,Technical Issue,Customer reports an application problem
+INT09,Human Support,Customer wants to speak with a human support agent
+INT10,Unknown,Customer question does not match a known intent

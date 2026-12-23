@@ -1,0 +1,11 @@
+﻿test_id,question,expected_intent
+TC01,I cannot login to my account,Login
+TC02,I forgot my password,Password Reset
+TC03,I want to sign up,Registration
+TC04,Where can I find my invoice,Billing
+TC05,How can I get a refund,Refund
+TC06,I want to upgrade my plan,Subscription Upgrade
+TC07,How do I cancel my subscription,Cancellation
+TC08,The application is not loading,Technical Issue
+TC09,I want to speak to a human agent,Human Support
+TC10,What is the weather today,Unknown

@@ -1,0 +1,10 @@
+﻿kb_id,intent_id,intent,keywords,answer
+KB01,INT01,Login,"login|sign in|cannot access|account access","Check your registered email and password. Make sure Caps Lock is off and try again."
+KB02,INT02,Password Reset,"password|forgot password|reset password","Go to the login page, select Forgot Password, and follow the instructions sent to your registered email."
+KB03,INT03,Registration,"register|sign up|create account","Select Sign Up and complete the registration form with your details."
+KB04,INT04,Billing,"billing|charged|payment|invoice","Open Account Settings and check your subscription and billing history."
+KB05,INT05,Refund,"refund|money back|return payment","Contact support with your transaction details. Your refund eligibility will be reviewed."
+KB06,INT06,Subscription Upgrade,"upgrade|change plan|higher plan","Open Account Settings, select Subscription, and choose a new plan."
+KB07,INT07,Cancellation,"cancel|cancellation|stop subscription","Open Account Settings, select Subscription, and follow the cancellation instructions."
+KB08,INT08,Technical Issue,"not loading|freezing|error|not working","Check your internet connection, refresh the page, and try another supported browser."
+KB09,INT09,Human Support,"human|agent|representative|customer support","Contact the human support team for assistance with your issue."
