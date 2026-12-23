@@ -1,114 +1,113 @@
-﻿# NovaDesk Support Knowledge Assistant
+﻿# NovaDesk – Support Knowledge Assistant
 
-## 1. Project Overview
+A Python-based customer support knowledge assistant that helps users find solutions to common issues using a structured knowledge base.
 
-The NovaDesk Support Knowledge Assistant is a beginner-friendly Python project that helps customers find answers to common SaaS support questions.
+## Project Overview
 
-It uses a knowledge base stored in a CSV file and matches customer questions against predefined keywords.
+NovaDesk is a rule-based customer support assistant developed using Python. It identifies customer questions through keyword matching and provides relevant support information from a CSV knowledge base.
 
-## 2. Project Objectives
+The project includes both a command-line interface and a desktop graphical user interface built with Tkinter.
 
-- Define common customer support intents.
-- Create a structured knowledge base.
-- Match customer questions to relevant support answers.
-- Provide a fallback response when no intent is recognised.
-- Validate the application using automated test cases.
+## Features
 
-## 3. Project Files
+- Answers common customer support questions.
+- Keyword-based intent identification.
+- CSV-based knowledge base.
+- Desktop GUI using Tkinter.
+- Command-line interface.
+- Human support fallback for unknown questions.
+- Automated test cases.
 
-| File | Purpose |
-|---|---|
-| app.py | Runs the support assistant |
-| knowledge_base.csv | Stores support articles, keywords and answers |
-| intents.csv | Defines the supported customer intents |
-| test_cases.csv | Stores test questions and expected results |
-| test_assistant.py | Runs automated validation tests |
-| README.md | Documents the project |
+## Technologies Used
 
-## 4. Requirements
+- Python 3.13
+- Tkinter
+- CSV
+- Git and GitHub
 
-- Windows
-- Python 3.13 or compatible Python version
-- Python standard library
+## Project Structure
 
-No external Python packages are required.
+```text
+Support_Knowledge_Assistant/
+│
+├── app.py
+├── gui_app.py
+├── run_gui.ps1
+├── knowledge_base.csv
+├── intents.csv
+├── test_cases.csv
+├── test_assistant.py
+├── README.md
+├── .gitignore
+└── screenshots/
+```
 
-## 5. How to Run the Assistant
+## How to Run
 
-Open PowerShell in the project folder.
+### 1. Clone the repository
 
-Activate the virtual environment:
+```bash
+git clone https://github.com/nivethithasiva2006/Support-Knowledge-Assistant.git
+```
 
-    .\.venv\Scripts\Activate.ps1
+### 2. Navigate to the project folder
 
-Run the application:
+```bash
+cd Support-Knowledge-Assistant
+```
 
-    python app.py
+### 3. Run the command-line application
 
-Enter a customer support question when prompted.
+```bash
+python app.py
+```
 
-To close the application, type:
+### 4. Run the desktop application
 
-    exit
+On Windows, open PowerShell in the project folder and run:
 
-## 6. How to Run Automated Tests
+```powershell
+.\run_gui.ps1
+```
 
-Run:
+### 5. Run automated tests
 
-    python test_assistant.py
+```bash
+python test_assistant.py
+```
 
-The test script compares the detected intent against the expected intent for each test case.
+## Supported Customer Issues
 
-## 7. Validation Results
+- Login problems
+- Password reset
+- Account registration
+- Billing questions
+- Refund requests
+- Subscription upgrades
+- Subscription cancellation
+- Technical issues
+- Human support requests
 
-The project includes 10 test cases covering:
+## Testing
 
-- Login
-- Password Reset
-- Registration
-- Billing
-- Refund
-- Subscription Upgrade
-- Cancellation
-- Technical Issue
-- Human Support
-- Unknown questions
+The project includes 10 test cases covering supported customer intents and unknown questions.
 
-Latest test execution:
+## Project Limitations
 
-- Total tests: 10
-- Passed: 10
-- Failed: 0
-- Result: ALL TESTS PASSED
+- Uses keyword matching rather than machine learning or advanced NLP.
+- Uses a local CSV knowledge base.
+- Does not connect to a live customer support platform.
 
-## 8. Design Decisions and Assumptions
+## Future Improvements
 
-- The project uses CSV files so the knowledge base can be maintained without a database.
-- Python's built-in csv module is used to avoid external dependencies.
-- Each support article has a unique knowledge base ID and intent ID.
-- Keywords are separated using the pipe character.
-- The first matching knowledge base article determines the response.
-- Questions without a matching keyword are classified as Unknown.
-- The knowledge base uses fictional NovaDesk support information.
-- No real customer information or production company data is used.
+- Integrate NLP for better intent recognition.
+- Add a web-based interface.
+- Connect to a database.
+- Add conversation history.
+- Integrate with a live customer support system.
 
-## 9. Limitations
+## Author
 
-- The assistant uses keyword matching rather than artificial intelligence or natural language processing.
-- It may not understand questions phrased in unexpected ways.
-- It does not connect to a live customer support system.
-- It does not access customer accounts or process payments.
-- Refund eligibility must be reviewed by a human support team.
-- The first matching article is selected if multiple keywords match.
+**Nivethitha**
 
-## 10. Future Improvements
-
-- Add a graphical interface using Streamlit.
-- Improve matching using natural language processing.
-- Add more support articles and test cases.
-- Record unanswered questions for review.
-- Connect to an approved support platform.
-
-## 11. Project Status
-
-The command-line application is operational, and the automated test suite has passed all 10 test cases.
+GitHub: [nivethithasiva2006](https://github.com/nivethithasiva2006)
