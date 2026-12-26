@@ -111,3 +111,35 @@ The project includes 10 test cases covering supported customer intents and unkno
 **Nivethitha**
 
 GitHub: [nivethithasiva2006](https://github.com/nivethithasiva2006)
+## Phase 3 – Model Integration
+
+### Model Used
+TF-IDF (Term Frequency–Inverse Document Frequency) with cosine similarity.
+
+### How It Works
+- Loads support articles from knowledge_base.csv.
+- Converts article intents and keywords into TF-IDF vectors.
+- Compares customer questions with the knowledge base.
+- Returns the most relevant support answer.
+- Uses a human-support fallback when similarity is below 0.15.
+
+### Technologies
+- Python 3.13
+- Scikit-learn
+- TF-IDF
+- Cosine Similarity
+- Tkinter
+- CSV
+
+### Validation Results
+- Original automated tests: 10/10 passed.
+- Model integration tests: 6/6 passed.
+- GUI tested with five sample questions.
+
+### Documentation
+- DECISIONS.md – Model selection, assumptions and technical decisions.
+- LIMITATIONS.md – Model limitations and future improvements.
+- Screenshots/ – Evidence of model integration and testing.
+
+### Limitations
+This is a local retrieval-based assistant, not a generative AI chatbot. Its similarity score is not a probability of correctness.

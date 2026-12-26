@@ -1,14 +1,17 @@
 
-import csv
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-# Load the knowledge base
+from knowledge_model import KnowledgeModel
+
+# Load the TF-IDF knowledge model
 try:
-    with open("knowledge_base.csv", "r", encoding="utf-8-sig", newline="") as file:
-        knowledge_base = list(csv.DictReader(file))
-except FileNotFoundError:
-    messagebox.showerror("Error", "knowledge_base.csv was not found.")
+    model = KnowledgeModel()
+except Exception as error:
+    messagebox.showerror(
+        "Model Error",
+        f"Could not load the knowledge model:\n{error}"
+    )
     raise SystemExit
 
 # Main application window
@@ -33,7 +36,7 @@ tk.Label(
 
 tk.Label(
     header,
-    text="Your virtual customer support assistant",
+    text="AI-powered knowledge retrieval assistant",
     font=("Segoe UI", 10),
     fg="#dce8f7",
     bg="#173b67"
@@ -41,6 +44,7 @@ tk.Label(
 
 # Chat area
 chat_frame = tk.Frame(root, bg="#f3f6fb")
+
 scrollbar = ttk.Scrollbar(chat_frame)
 scrollbar.pack(side="right", fill="y")
 
@@ -60,11 +64,18 @@ chat_area.pack(fill="both", expand=True)
 
 scrollbar.config(command=chat_area.yview)
 
-chat_area.tag_config("user", foreground="#1459a6",
-                     font=("Segoe UI", 11, "bold"))
-chat_area.tag_config("assistant", foreground="#173b67",
-                     font=("Segoe UI", 11, "bold"))
+chat_area.tag_config(
+    "user",
+    foreground="#1459a6",
+    font=("Segoe UI", 11, "bold")
+)
+chat_area.tag_config(
+    "assistant",
+    foreground="#173b67",
+    font=("Segoe UI", 11, "bold")
+)
 chat_area.tag_config("answer", foreground="#263445")
+
 
 def add_message(sender, message, tag):
     chat_area.config(state="normal")
@@ -72,23 +83,6 @@ def add_message(sender, message, tag):
     chat_area.insert("end", message + "\n\n", "answer")
     chat_area.config(state="disabled")
     chat_area.see("end")
-
-
-def find_answer(question):
-    question = question.lower().strip()
-
-    for article in knowledge_base:
-        keywords = article.get("keywords", "").split("|")
-
-        for keyword in keywords:
-            if keyword.strip().lower() in question:
-                return (
-                    article.get("intent", "Unknown"),
-                    article.get("kb_id", "Unknown"),
-                    article.get("answer", "No answer available.")
-                )
-
-    return None
 
 
 def send_message(event=None):
@@ -100,21 +94,26 @@ def send_message(event=None):
     add_message("You:", question, "user")
     question_entry.delete(0, "end")
 
-    result = find_answer(question)
+    try:
+        result = model.get_answer(question)
 
-    if result:
-        intent, kb_id, answer = result
+        if result["matched"]:
+            response = (
+                f"Category: {result['intent']}\n"
+                f"Knowledge Base ID: {result['kb_id']}\n"
+                f"Confidence: {result['confidence']:.3f}\n\n"
+                f"{result['answer']}"
+            )
+        else:
+            response = (
+                "Sorry, I could not find a suitable answer.\n"
+                "Please contact the human support team "
+                "for assistance.\n"
+                f"Confidence: {result['confidence']:.3f}"
+            )
 
-        response = (
-            f"Category: {intent}\n"
-            f"Knowledge Base ID: {kb_id}\n\n"
-            f"{answer}"
-        )
-    else:
-        response = (
-            "Sorry, I could not identify your issue.\n"
-            "Please contact the human support team for assistance."
-        )
+    except Exception as error:
+        response = f"An error occurred while searching: {error}"
 
     add_message("NovaDesk Assistant:", response, "assistant")
 
@@ -122,12 +121,24 @@ def send_message(event=None):
 # Input area
 input_frame = tk.Frame(root, bg="#f3f6fb")
 input_frame.pack(side="bottom", fill="x", padx=20, pady=10)
-chat_frame.pack(fill="both", expand=True, padx=20, pady=(15, 5))
+
+chat_frame.pack(
+    fill="both",
+    expand=True,
+    padx=20,
+    pady=(15, 5)
+)
+
 question_entry = ttk.Entry(
     input_frame,
     font=("Segoe UI", 12)
 )
-question_entry.pack(side="left", fill="x", expand=True, ipady=9)
+question_entry.pack(
+    side="left",
+    fill="x",
+    expand=True,
+    ipady=9
+)
 question_entry.bind("<Return>", send_message)
 
 send_button = tk.Button(
@@ -150,8 +161,9 @@ send_button.pack(side="left", padx=(10, 0))
 add_message(
     "NovaDesk Assistant:",
     "Hello! Welcome to NovaDesk.\n"
-    "How can I help you today?\n\n"
-    "You can ask about login, password reset, billing, "
+    "I use a TF-IDF model to find relevant answers "
+    "from the knowledge base.\n\n"
+    "Ask me about login, password reset, billing, "
     "refunds, subscriptions or technical issues.",
     "assistant"
 )
