@@ -143,3 +143,35 @@ TF-IDF (Term Frequency–Inverse Document Frequency) with cosine similarity.
 
 ### Limitations
 This is a local retrieval-based assistant, not a generative AI chatbot. Its similarity score is not a probability of correctness.
+
+## Phase 4 – Grounded Response Evaluation
+
+### Objective
+Evaluate whether the assistant's responses are supported by the approved knowledge base.
+
+### Implementation
+- Created grounding_evaluator.py.
+- Verified that returned KB IDs exist in the knowledge base.
+- Checked whether responses exactly match approved answers.
+- Identified unsupported responses.
+- Added safe fallback handling for unknown questions.
+
+### Evaluation Results
+- Original assistant tests: 10/10 passed.
+- TF-IDF model tests: 6/6 passed.
+- Grounding evaluator tests: 4/4 passed.
+- Total automated tests: 20/20 passed.
+
+### Demonstration
+The evaluator was demonstrated using four customer questions:
+- Password reset – GROUNDED.
+- Refund – GROUNDED.
+- Subscription upgrade – GROUNDED.
+- Weather question – SAFE_FALLBACK.
+
+### Documentation
+- GROUNDING_DECISIONS.md
+- GROUNDING_LIMITATIONS.md
+
+### Limitations
+The evaluator uses exact answer matching. It does not evaluate semantic equivalence or independently verify the factual accuracy of knowledge-base articles.
